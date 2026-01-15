@@ -1,0 +1,24 @@
+import React from 'react'
+import { Button } from '../ui/button'
+import { useAuthStore } from '@/stores/useAuthStore'
+import { useNavigate } from 'react-router';
+
+const Logout = () => {
+  const {signOut} = useAuthStore();
+  const navigate = useNavigate();
+  const handleLogout = async () =>{
+    try {
+        await signOut();
+        navigate('/signin')
+    } catch (error) {
+        console.error(error);
+    }
+  }
+  return (
+    <div>
+      <Button onClick={handleLogout} className='w-full'>Logout</Button>
+    </div>
+  )
+}
+
+export default Logout
